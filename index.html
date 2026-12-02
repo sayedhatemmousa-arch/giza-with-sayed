@@ -1232,7 +1232,18 @@
         animation-duration: .01ms !important;
       }
     }
-  </style>
+  
+    .cards.four { grid-template-columns: repeat(2, 1fr); }
+    .cards.four .card { min-height: 0; }
+    .cards.four .card:last-child { grid-column: auto; }
+    .addons { margin-top: 36px; padding: 26px 30px; border: 1px solid rgba(201,164,92,.25); background: linear-gradient(145deg, rgba(38,33,25,.97), rgba(25,22,17,.98)); }
+    .addons ul { list-style: none; margin: 14px 0 12px; padding: 0; }
+    .addons li { padding: 10px 0; border-bottom: 1px solid rgba(201,164,92,.18); font-size: 13px; line-height: 1.7; }
+    .addons li b { color: var(--cream); font-weight: 600; }
+    .addons li span { color: var(--gold-light); display: block; }
+    .addons p { font-size: 11px; color: var(--muted); }
+    @media (max-width: 600px) { .cards.four { grid-template-columns: 1fr; } .addons { padding: 22px 20px; } }
+</style>
 </head>
 
 <body>
@@ -1368,11 +1379,11 @@
 
         <div class="section-heading">
           <div class="kk">Fixed-price packages</div>
-          <h2 id="pk">Three simple packages</h2>
+          <h2 id="pk">Four simple packages</h2>
           <div class="gold-line"></div>
         </div>
 
-        <div class="cards">
+        <div class="cards four">
 
           <article class="card">
             <div class="n">I</div>
@@ -1384,7 +1395,7 @@
 
             <h3>Airport Pickup</h3>
 
-            <div class="p">$25–30 <small>per car</small></div>
+            <div class="p">$25 <small>per car</small></div>
 
             <p>I meet you inside arrivals and drive you to your Giza hotel.</p>
           </article>
@@ -1399,11 +1410,11 @@
               <path d="M20 10V5M17 5h6M3 19l17-13 17 13"/>
             </svg>
 
-            <h3>Full-Day Giza Escort</h3>
+            <h3>Giza Day Host</h3>
 
-            <div class="p">$50–80 <small>per group</small></div>
+            <div class="p">$70 <small>per group of up to 3</small></div>
 
-            <p>Pyramids, Grand Egyptian Museum, local food, tickets and scam handling.</p>
+            <p>A full day by car with me: the Pyramids and Sphinx, tickets, queues and scam handling. You choose the stops. Entry tickets not included.</p>
           </article>
 
           <article class="card">
@@ -1414,13 +1425,37 @@
               <path d="M20 7V4M17 4h6"/>
             </svg>
 
-            <h3>Pyramid-View Hotel Help</h3>
+            <h3>Saqqara &amp; Memphis Day</h3>
 
-            <div class="p">$15–20 <small>flat fee</small></div>
+            <div class="p">$90 <small>per group of up to 3</small></div>
 
-            <p>Rooms with a real view from the room, not just the roof.</p>
+            <p>A day trip by car with me to Saqqara and Memphis, and Dahshur if you like. Entry tickets not included.</p>
           </article>
 
+          <article class="card">
+            <div class="n">IV</div>
+
+            <svg class="card-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+              <path d="M5 32h30M8 32V16l12-9 12 9v16M14 32V20h12v12"/>
+              <path d="M20 7V4M17 4h6"/>
+            </svg>
+
+            <h3>Pyramid-View Hotel Help</h3>
+
+            <div class="p">$20 <small>flat fee</small></div>
+
+            <p>I help you find a good-value hotel near the Pyramids and check that the room has a real view.</p>
+          </article>
+
+        </div>
+
+        <div class="addons">
+          <div class="kk">Add-ons</div>
+          <ul>
+            <li><b>Grand Egyptian Museum morning with me</b> <span>$45 per group of up to 3</span></li>
+            <li><b>Cairo food evening</b> <span>$35 per person, 2 or more, tastings included</span></li>
+          </ul>
+          <p>Entry tickets are paid by you at cost. I am a host and trip helper, not a licensed tour guide.</p>
         </div>
       </div>
     </section>
@@ -1454,10 +1489,10 @@
     <section class="in more" aria-labelledby="mo">
 
       <div class="kk">What I book for you</div>
-      <h2 id="mo">Booked at local prices</h2>
+      <h2 id="mo">Booked for you</h2>
 
       <p class="mo-lead">
-        I book the Grand Egyptian Museum, concerts at the Pyramids, any rooftop and any hotel around the Pyramids. I also book places where foreigners usually overpay. As an Egyptian I get the local price, and you will see the difference when you deal with me.
+        I book the Grand Egyptian Museum, concerts at the Pyramids, rooftops and cafés, and I help you find a good-value hotel near the Pyramids. Tell me your dates and group size on WhatsApp and I take care of the booking.
       </p>
 
       <div class="svcs">
@@ -1472,7 +1507,7 @@
 
           <div>
             <h3>Hotel booking</h3>
-            <p>Any hotel around the Pyramids, booked at the local rate. I check the view before you book.</p>
+            <p>I help you find a good-value hotel near the Pyramids. I check the view before you book.</p>
           </div>
         </article>
 
@@ -1618,26 +1653,6 @@
         <span class="pill" style="align-self:flex-start">CONCERT TRIP PLANNING</span>
 
       </div>
-    </section>
-
-    <!-- REVIEWS -->
-    <section class="in rev" aria-labelledby="rv">
-
-      <div class="kk">Traveler notes</div>
-      <h2 id="rv">Reviews</h2>
-
-      <!-- REVIEWS: replace these two placeholder blocks with real guest words once you have them. -->
-
-      <div class="revs">
-        <blockquote class="rv">
-          Reviews placeholder: first travelers' words appear here.
-        </blockquote>
-
-        <blockquote class="rv">
-          Placeholder review.
-        </blockquote>
-      </div>
-
     </section>
 
     <!-- FINAL CTA -->
