@@ -1,0 +1,36 @@
+name: add-ga4-tag
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index.html
+        run: |
+          python3 - <<'PY'
+          import io
+          p = 'index.html'
+          s = io.open(p, encoding='utf-8').read()
+          if 'googletagmanager' in s:
+              print('already patched')
+              raise SystemExit(0)
+          anchor = '<meta charset="UTF-8">\n'
+          assert anchor in s, 'charset anchor not found'
+          snippet = (
+              '  <script async src="https://www.googletagmanager.com/gtag/js?id=G-81HCBS2YE6"></script>\n'
+              '  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-81HCBS2YE6");</script>\n'
+              '  <meta name="google-site-verification" content="UMhbOHyhOiZXnBgHhmfHsuZFO62FTlE5PRznXJOz2WA">\n'
+          )
+          io.open(p, 'w', encoding='utf-8').write(s.replace(anchor, anchor + snippet, 1))
+          print('patched')
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "instinct-bot"
+          git config user.email "instinct-bot@users.noreply.github.com"
+          git add index.html
+          git commit -m "Add GA4 tag and Search Console verification meta" || exit 0
+          git push
